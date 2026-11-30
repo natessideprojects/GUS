@@ -4,7 +4,7 @@ import hashlib,json,zipfile,shutil
 ROOT=Path(__file__).resolve().parents[1]
 assert 'onedrive' not in str(ROOT).lower()
 OUT=ROOT/'releases'
-sources=[('GUS-North-Georgia-Windows-Demo.zip',ROOT.parent/'C.L.I.V.E/outputs/GUS North Georgia Candidate 2026-11-04','GUS-North-Georgia-Demo'),('GUS-DIY-Windows-Demo.zip',ROOT.parent/'G.U.S. DIY/outputs/G.U.S. DIY Windows Candidate 2026-11-03','GUS-DIY-Demo')]
+sources=[('GUS-North-Georgia-Windows-Demo.zip',ROOT.parent/'C.L.I.V.E/outputs/GUS North Georgia Candidate 2026-11-30','GUS-North-Georgia-Demo'),('GUS-DIY-Windows-Demo.zip',ROOT.parent/'G.U.S. DIY/outputs/G.U.S. DIY Windows Candidate 2026-11-30','GUS-DIY-Demo')]
 notice='''G.U.S. DEMO — TESTING ONLY — NOT A FULL RELEASE
 
 These are complete demo app files, with known issues. Keep original documents and
@@ -57,10 +57,12 @@ for name,source,folder in sources:
  manifest.append(row)
  (OUT/'downloads.json').write_text(json.dumps(manifest,indent=2))
  print('Archive verified: '+name,flush=True)
-apk=sources[0][1]/'GUS North Georgia Android.apk';target=OUT/'GUS-North-Georgia-Android-v53.apk'
-shutil.copyfile(apk,target);assert sha(target)=='0a484a7e3d4368ec5a186007ba52430c148bd95654906b8a451ccb3e1013374d'
+apk=sources[0][1]/'GUS North Georgia Android.apk';target=OUT/'GUS-North-Georgia-Android-v54.apk'
+# The candidate's own SHA256SUMS.txt is the reference for the APK, so no hash is hard-coded here.
+apk_sha=next(line.split()[0].lower() for line in (sources[0][1]/'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines() if line.strip().endswith('GUS North Georgia Android.apk'))
+shutil.copyfile(apk,target);assert sha(target)==apk_sha
 manifest.append(dict(file=target.name,bytes=target.stat().st_size,sha256=sha(target)))
-(OUT/'DEMO-README.txt').write_text(notice)
+(OUT/'DEMO-README.txt').write_text(notice,encoding='utf-8')
 (OUT/'downloads.json').write_text(json.dumps(manifest,indent=2))
 (OUT/'SHA256SUMS.txt').write_text(''.join(r['sha256']+'  '+r['file']+'\n'for r in manifest))
 print(json.dumps(manifest),flush=True)

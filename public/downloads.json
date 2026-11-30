@@ -2,31 +2,31 @@
   {
     "file": "GUS-North-Georgia-Windows-Demo.zip.001",
     "bytes": 1900000000,
-    "sha256": "d18e009341d15426dc5b46e26b1a0197f66a1fc11c1fc852773c47d650390107"
+    "sha256": "80b1b7202339968b9681a740c7637fc55323926257e61bc9e400f1c06c93699f"
   },
   {
     "file": "GUS-North-Georgia-Windows-Demo.zip.002",
-    "bytes": 939021104,
-    "sha256": "ffb4cae626c28f4b2860a2eacfd28606d7f002e4ccfca5ed045f05f0271e8eaf"
+    "bytes": 937943258,
+    "sha256": "396f205122572709c992c4c02c5cc2319476d9bd09fae96fa4121823fdbd77d7"
   },
   {
     "file": "GUS-North-Georgia-Windows-Demo.zip",
-    "bytes": 2839021104,
-    "sha256": "084a377c119b7a589c3e7f49ea1688e95890471308c94b66081b6c4a71cf70cd",
-    "extracted_bytes": 4047953754,
-    "files": 7421,
+    "bytes": 2837943258,
+    "sha256": "beae18bbdd18d6514c28296772f71b8811e7a658aeadec8967738a3ffe8edd9e",
+    "extracted_bytes": 4045555494,
+    "files": 7378,
     "reassembled": true
   },
   {
     "file": "GUS-DIY-Windows-Demo.zip",
-    "bytes": 1185869647,
-    "sha256": "40ece1f901fa84201d90e8eea4779959636ce4f3446349fdf08f8da48bb75da0",
-    "extracted_bytes": 1624838198,
-    "files": 4259
+    "bytes": 1184789725,
+    "sha256": "5c554e0c64aba7220abf729c51523bcde1c1de6cbd4d45464c7e56cb4bc1bd1e",
+    "extracted_bytes": 1622439555,
+    "files": 4217
   },
   {
-    "file": "GUS-North-Georgia-Android-v53.apk",
-    "bytes": 1602697068,
-    "sha256": "0a484a7e3d4368ec5a186007ba52430c148bd95654906b8a451ccb3e1013374d"
+    "file": "GUS-North-Georgia-Android-v54.apk",
+    "bytes": 1602697524,
+    "sha256": "1809e7da7f8d177738a5497449ccc0e3527aa851cb59ca0fa09d5132a8ac201e"
   }
 ]
