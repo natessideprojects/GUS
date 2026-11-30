@@ -10,5 +10,7 @@ for row in pages:
         html=html.replace('{{'+token+'}}',value)
     if path!='/':html=html.replace('href="'+path+'">','href="'+path+'" aria-current="page">')
     target=ROOT/'public'/('index.html'if path=='/'else path.strip('/')+'/index.html')
+    if path=='/404':  # Vercel serves public/404.html for unknown URLs; keep it out of search results
+        target=ROOT/'public/404.html';html=html.replace('<link rel="canonical" href="https://gusdrive.com/404">','<meta name="robots" content="noindex">')
     target.parent.mkdir(parents=True,exist_ok=True);target.write_text(html,encoding='utf-8')
 print('Built '+str(len(pages))+' pages.')
